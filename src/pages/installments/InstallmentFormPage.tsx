@@ -27,7 +27,7 @@ export function InstallmentFormPage() {
 
   const createMut = useCreateInstallment();
 
-  const form = useForm<CreateInstallmentInput>({
+  const form = useForm({
     resolver: zodResolver(createInstallmentSchema),
     defaultValues: {
       name: '',

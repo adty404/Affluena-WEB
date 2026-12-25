@@ -51,12 +51,12 @@ export function CategoryFormPage() {
   const updateMut = useUpdateCategory(id ?? '');
   const deleteMut = useDeleteCategory();
 
-  const createForm = useForm<CategoryCreateFormValues>({
+  const createForm = useForm({
     resolver: zodResolver(categoryCreateSchema),
     defaultValues: { name: '', type: defaultType, parent_id: prefillParentId, color: '', icon: '' },
   });
 
-  const updateForm = useForm<CategoryUpdateFormValues>({
+  const updateForm = useForm({
     resolver: zodResolver(categoryUpdateSchema),
     values: existing
       ? {

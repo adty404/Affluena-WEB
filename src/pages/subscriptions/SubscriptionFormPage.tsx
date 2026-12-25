@@ -27,7 +27,7 @@ export function SubscriptionFormPage() {
 
   const createMut = useCreateSubscription();
 
-  const form = useForm<CreateSubscriptionInput>({
+  const form = useForm({
     resolver: zodResolver(createSubscriptionSchema),
     defaultValues: {
       name: '',

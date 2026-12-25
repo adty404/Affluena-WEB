@@ -10,7 +10,7 @@ const iconField = z.string().max(40).optional()
 export const categoryCreateSchema = z.object({
   name: z.string().min(1, 'Nama kategori wajib diisi').max(100, 'Maksimal 100 karakter'),
   type: categoryTypeEnum,
-  parent_id: z.preprocess((val) => (val === '' ? undefined : val), z.string().uuid().optional()),
+  parent_id: z.preprocess((val) => (val === '' ? undefined : val), z.guid().optional()),
   color: colorField,
   icon: iconField,
 })
@@ -18,7 +18,7 @@ export const categoryCreateSchema = z.object({
 export const categoryUpdateSchema = z.object({
   name: z.string().min(1, 'Nama kategori wajib diisi').max(100, 'Maksimal 100 karakter'),
   type: categoryTypeEnum,
-  parent_id: z.preprocess((val) => (val === '' ? undefined : val), z.string().uuid().optional()),
+  parent_id: z.preprocess((val) => (val === '' ? undefined : val), z.guid().optional()),
   color: colorField,
   icon: iconField,
 })

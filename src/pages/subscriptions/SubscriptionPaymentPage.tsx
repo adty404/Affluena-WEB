@@ -22,7 +22,7 @@ export function SubscriptionPaymentPage() {
   const { data: item, isLoading } = useSubscription(id ?? '');
   const payMut = usePaySubscription();
 
-  const form = useForm<PaySubscriptionInput>({
+  const form = useForm({
     resolver: zodResolver(paySubscriptionSchema),
     defaultValues: {
       paid_at: new Date().toISOString().split('T')[0],

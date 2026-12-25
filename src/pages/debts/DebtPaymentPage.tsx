@@ -21,7 +21,7 @@ export function DebtPaymentPage() {
   const { data: debt, isLoading } = useDebt(id ?? '');
   const payMut = usePayDebt();
 
-  const form = useForm<PayDebtInput>({
+  const form = useForm({
     resolver: zodResolver(payDebtSchema),
     defaultValues: {
       amount_minor: 0,
