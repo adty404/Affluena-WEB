@@ -12,6 +12,7 @@ import { useToast } from '../../components/ui/Toast';
 import { useGoal } from '../../hooks/useGoals';
 import { useWallets } from '../../hooks/useWallets';
 import { useCreateTransaction } from '../../hooks/useTransactions';
+import { toLocalDatetimeInput } from '../../lib/dates';
 import { invalidateFinancialQueries, queryKeys } from '../../lib/queryClient';
 
 export function GoalContributionPage() {
@@ -26,7 +27,7 @@ export function GoalContributionPage() {
 
   const [sourceWalletId, setSourceWalletId] = useState('');
   const [amount, setAmount] = useState('');
-  const [date, setDate] = useState(new Date().toISOString().slice(0, 16));
+  const [date, setDate] = useState(() => toLocalDatetimeInput(new Date()));
   const [note, setNote] = useState('');
 
   const wallets = walletsData?.wallets || [];
