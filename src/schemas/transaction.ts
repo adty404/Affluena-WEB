@@ -9,7 +9,7 @@ export const transactionSchema = z.object({
   // Transfer-only admin fee (Rp minor units). Optional and non-negative; the
   // form omits it from the payload unless > 0.
   fee_minor: z
-    .number({ invalid_type_error: 'Biaya admin harus berupa angka' })
+    .number({ error: 'Biaya admin harus berupa angka' })
     .int('Biaya admin harus bilangan bulat')
     .min(0, 'Biaya admin tidak boleh negatif')
     .optional(),

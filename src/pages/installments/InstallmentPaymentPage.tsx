@@ -21,7 +21,7 @@ export function InstallmentPaymentPage() {
   const { data: item, isLoading } = useInstallment(id ?? '');
   const payMut = usePayInstallment();
 
-  const form = useForm<PayInstallmentInput>({
+  const form = useForm({
     resolver: zodResolver(payInstallmentSchema),
     defaultValues: {
       paid_at: new Date().toISOString().split('T')[0],

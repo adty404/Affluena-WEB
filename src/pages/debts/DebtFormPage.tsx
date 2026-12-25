@@ -29,7 +29,7 @@ export function DebtFormPage() {
 
   const createMut = useCreateDebt();
 
-  const form = useForm<CreateDebtInput>({
+  const form = useForm({
     resolver: zodResolver(createDebtSchema),
     defaultValues: {
       type: isReceivable ? 'receivable' : 'payable',
