@@ -59,10 +59,8 @@ export function RecurringFormPage() {
         amount_minor: rule.amount_minor,
         frequency: rule.frequency,
         interval_count: rule.interval_count,
-        // datetime-local wants a bare local 'YYYY-MM-DDTHH:mm'; a trailing Z
-        // (or seconds) makes the input render blank.
-        next_run_at: rule.next_run_at.slice(0, 16),
-        end_at: rule.end_at ? rule.end_at.slice(0, 16) : undefined,
+        next_run_at: toLocalDatetimeInput(new Date(rule.next_run_at)),
+        end_at: rule.end_at ? toLocalDatetimeInput(new Date(rule.end_at)) : undefined,
         status: rule.status,
         note: rule.note || '',
         color: normalizeItemColor(rule.color),
